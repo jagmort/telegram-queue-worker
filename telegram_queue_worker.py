@@ -170,6 +170,8 @@ def telegram_send(message: Dict[str, Any]) -> Dict[str, Any]:
 
     if parse_mode == "HTML" and PRE_RE.match(text):
         parts = split_pre_html_message(text, max_payload_len=4000)
+    elif parse_mode == "MarkdownV2":
+        parts = [text]
     else:
         parts = split_plain_text(text, max_len=4000)
 
@@ -184,6 +186,8 @@ def telegram_send(message: Dict[str, Any]) -> Dict[str, Any]:
 
         if parse_mode == "HTML":
             payload["parse_mode"] = "HTML"
+        elif parse_mode == "MarkdownV2":
+            payload["parse_mode"] = "MarkdownV2"
 
         result = telegram_send_one(payload)
 
