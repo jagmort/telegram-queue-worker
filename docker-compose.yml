@@ -1,0 +1,24 @@
+services:
+  telegram-queue-worker:
+    build: .
+    container_name: telegram-queue-worker
+    environment:
+      TZ: Europe/Moscow
+    secrets:
+      - private
+    command: ["python", "/app/telegram_queue_worker.py"]
+    restart: unless-stopped
+
+  schedule-bot:
+    build: .
+    container_name: schedule-bot
+    environment:
+      TZ: Europe/Moscow
+    secrets:
+      - private
+    command: ["python", "/app/schedule_bot.py"]
+    restart: unless-stopped
+
+secrets:
+  private:
+    file: ./private
