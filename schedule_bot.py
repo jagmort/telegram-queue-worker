@@ -65,9 +65,6 @@ def init():
     outputFile.write(pid)
     outputFile.close()
 
-    global global_dayoff
-    global_dayoff = -1
-
     global last_ok
     last_ok = time.time()
 
@@ -154,15 +151,6 @@ def auth_user(id) -> Union[dict, bool, None]:
 def short_name(name: str) -> str:
     names = name.split(' ')
     return f'{names[0]} {names[1][0]}.{names[2][0]}.'
-
-def get_dayoff() -> int:
-    global global_dayoff
-
-    if global_dayoff < 0:
-        data = api_get("get_dayoff", {"date": date.today().isoformat()})
-        global_dayoff = 1 if data["dayoff"] else 0
-
-    return global_dayoff
 
 def get_shift(branch: str = "volga") -> Dict:
     data = api_get("get_shift", {"branch": branch})
